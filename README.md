@@ -371,14 +371,6 @@ We plan to improve MedSense with more advanced healthcare technologies:
 
 ---
 
-## 👥 Our Team
-
-| Name | Role |
-|---|---|
-| Swaliha Shaikh | Project Lead & Full Stack Developer |
-| Sahil Katariya | AI/ML Developer |
-| Zaid Ghanchi | Django Developer |
-
 ---
 
 ## 🎯 Project Objective
