@@ -1,249 +1,406 @@
-# MedSense AI — Your Personal AI Healthcare Companion
+# 🩺 MedSense AI – Healthcare Intelligence Platform
 
-MedSense is a full-stack web application that combines a React frontend with a Django REST API backend to deliver AI-powered health guidance, symptom analysis, medical report parsing, medicine reminders, and a real-time hospital finder.
+<p align="center">
+
+**Your Health, Smarter and Simpler.**
+
+An AI-powered healthcare platform designed to make healthcare more accessible, organized, and personalized.
+
+</p>
 
 ---
 
-## Tech Stack
+## 🌟 About MedSense
 
-| Layer | Technology |
+MedSense AI is a full-stack healthcare platform that brings multiple healthcare services together in one place. It helps users understand their symptoms, analyze medical reports, manage medicines, track daily health activities, and find nearby hospitals.
+
+The platform uses **React.js, Django, Machine Learning, and Google Gemini AI** to provide an easier and smarter healthcare experience.
+
+Our goal is to help people take better care of their health through technology.
+
+---
+
+## 🚨 Problems We Are Solving
+
+Many people face common healthcare difficulties:
+
+1. **Forgetting Medicines:** People often forget to take their medicines at the correct time.
+2. **Lack of Health Guidance:** Users find it difficult to understand symptoms and basic health information.
+3. **Finding Nearby Hospitals:** Searching for nearby hospitals can take time.
+4. **Poor Health Tracking:** People do not regularly monitor their sleep, water intake, and exercise.
+5. **Multiple Healthcare Applications:** Users need different applications for different healthcare services.
+
+**Our Solution:** MedSense combines these services into one easy-to-use healthcare platform.
+
+---
+
+## ✨ Features
+
+### 1. 🤖 AI Health Assistant
+- AI-powered healthcare chatbot.
+- Answers health-related questions.
+- Provides easy-to-understand health information.
+- Supports separate chat sessions.
+- Maintains chat history.
+- Supports multiple languages.
+
+### 2. 🧬 Symptom & Disease Analysis
+- Users can enter their symptoms.
+- Uses a trained machine learning model to analyze symptoms.
+- Predicts possible health conditions based on the dataset.
+- Provides relevant health insights.
+
+*Note: Predictions are informational and do not replace professional medical diagnosis.*
+
+### 3. 📄 Medical Report Analysis
+- Upload medical reports.
+- AI-assisted report analysis.
+- Explains medical information in simpler language.
+- Helps users understand important report details.
+
+### 4. 💊 Medicine Tracker & Smart Reminders
+- Add medicine names and dosages.
+- Set medicine schedules and reminder times.
+- Track taken and pending medicines.
+- Receive email reminders through SMTP.
+- SMS reminders through TextBee (when configured).
+- Track medicine adherence.
+
+### 5. 🏥 Nearby Hospital Finder
+- Finds hospitals based on the user's location.
+- Interactive map integration.
+- Displays nearby hospital locations.
+- Provides directions using Google Maps.
+- Includes hospital search filters.
+
+### 6. 💧 Daily Health Tracker
+Monitor daily health activities:
+
+- Water intake.
+- Sleep duration.
+- Daily steps and exercise.
+- Medicine completion.
+
+### 7. 📊 Health Score
+- Calculates a health score using tracked activities.
+- Displays daily health progress.
+- Encourages users to maintain healthy habits.
+- Helps users monitor their consistency.
+
+### 8. 🔐 User Authentication
+- User registration.
+- Secure login.
+- JWT-based authentication.
+- Forgot password functionality.
+- OTP/email verification.
+- Protected API endpoints.
+
+---
+
+## 🖼️ Application Preview
+
+Add your actual application screenshots in the `screenshots` folder.
+
+| Dashboard | AI Health Assistant |
 |---|---|
-| Frontend | React 19, Vite, Tailwind CSS, Framer Motion |
-| Routing | React Router v7 |
-| Maps | Leaflet + React-Leaflet, Overpass API, OSRM |
-| 3D | Three.js, @react-three/fiber, @react-three/drei |
-| Auth | Token auth + Google OAuth (@react-oauth/google) |
-| Backend | Django 6, Django REST Framework |
-| AI/ML | Custom Python ML engine (CSV datasets) |
-| PDF/OCR | pdfplumber, pytesseract |
-| Database | SQLite (dev) |
-| Translation | Google Translate Widget |
+| ![Dashboard](screenshots/dashboard.png) | ![AI Chat](screenshots/chat.png) |
+
+| Medicine Tracker |
+|---|
+| ![Medicine Tracker](screenshots/medicines.png) |
 
 ---
 
-## Project Structure
+## 🏗️ System Architecture
 
+MedSense follows a full-stack client-server architecture.
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Axios HTTP Requests]
+    C --> D[Django REST Framework]
+    D --> E[Views and Business Logic]
+    E --> F[Serializers]
+    E --> G[Database - SQLite]
+    E --> H[Machine Learning Model]
+    E --> I[Google Gemini AI]
+    E --> J[External APIs]
+    J --> K[Overpass API]
+    J --> L[TextBee and SMTP]
+    F --> M[JSON Response]
+    M --> B
+    B --> N[Updated User Interface]
 ```
-├── src/                        # React frontend
-│   ├── pages/                  # One file per route
-│   ├── components/             # Shared UI components
-│   │   └── dashboard/          # Dashboard-specific widgets
-│   ├── context/                # React context providers
-│   ├── hooks/                  # Custom hooks
-│   ├── services/               # API service layer (api.js)
-│   └── utils/                  # Utility helpers
-├── api/                        # Django app
-│   ├── views.py                # All API view logic
-│   ├── models.py               # Database models
-│   ├── serializers.py          # DRF serializers
-│   ├── urls.py                 # URL routing
-│   ├── ai_engine.py            # AI/ML inference engine
-│   ├── ml_trainer.py           # Model training utilities
-│   ├── ml_inference.py         # Inference helpers
-│   ├── scheduler.py            # Medicine reminder scheduler
-│   ├── email_backends.py       # Custom email backend
-│   └── datasets/               # CSV data files for AI
-├── medsense_backend/           # Django project settings
-│   └── settings.py
-├── index.html                  # Vite entry point
-├── vite.config.js
-├── tailwind.config.js
-└── manage.py
+
+### How Frontend and Backend Communicate
+
+1. Users interact with the React frontend.
+2. Axios sends HTTP requests to Django.
+3. Django REST Framework receives the requests.
+4. Views process the business logic.
+5. Models communicate with the database.
+6. AI models or external APIs are called when needed.
+7. Serializers convert the response into JSON.
+8. React receives the response and updates the interface.
+
+---
+
+## 🔄 Application Workflow
+
+```mermaid
+flowchart TD
+    A[Open MedSense] --> B[Register / Login]
+    B --> C[User Dashboard]
+    C --> D[AI Health Chat]
+    C --> E[Symptom Analysis]
+    C --> F[Upload Medical Report]
+    C --> G[Medicine Tracker]
+    C --> H[Hospital Finder]
+    C --> I[Daily Health Tracking]
+    D --> J[AI Response]
+    E --> K[ML Prediction]
+    F --> L[Report Explanation]
+    G --> M[Email / SMS Reminders]
+    H --> N[Nearby Hospitals]
+    I --> O[Health Score]
 ```
 
 ---
 
-## Pages
+## 🛠️ Technology Stack
 
-| File | Route | Access | What it does |
-|---|---|---|---|
-| `Home.jsx` | `/` | Public | Landing page — Hero, Features, How It Works, Statistics, Testimonials, CTA |
-| `Auth.jsx` | `/auth` | Public | Login, register, Google OAuth, forgot/reset password |
-| `About.jsx` | `/about` | Public | Team, mission, values, tech stack, journey |
-| `Chat.jsx` | `/chat` | Public | Full AI chat — sessions, voice input, file upload, language picker, markdown rendering |
-| `ChatHistory.jsx` | `/chat-history` | Protected | Browse and delete past chat messages grouped by date |
-| `Dashboard.jsx` | `/dashboard` | Protected | Overview — health score, quick actions, recent chats, reports, nearby hospitals, AI model accuracy widget |
-| `HealthAnalysis.jsx` | `/health-analysis` | Protected | Symptom input form → AI analysis → concerns, guidance, treatments, warning signs |
-| `MedicalReports.jsx` | `/reports` | Protected | Upload PDF/image reports, list, delete, AI analysis modal with parameter findings table |
-| `Medicines.jsx` | `/medicines` | Protected | Add/edit/delete medicine reminders, mark taken/missed, daily progress bar |
-| `HospitalMap.jsx` | `/hospitals` | Public | Overpass API hospital search, Leaflet map, OSRM routing, filter/sort, detail card |
-| `HospitalDetail.jsx` | `/hospitals/:osmType/:osmId` | Public | Individual hospital — map, directions, contact info, specialties, navigation options |
-| `Navigate.jsx` | `/navigate` | Public | Full-screen turn-by-turn navigation with live GPS tracking and step list |
-| `HealthProfile.jsx` | `/health-profile` | Protected | Edit personal + health info saved to backend profile |
-| `Settings.jsx` | `/settings` | Protected | Notifications, language, email change (OTP flow), password change, account deletion |
-
----
-
-## Components
-
-### Layout
-| File | What it does |
-|---|---|
-| `AppLayout.jsx` | Shell wrapper used by all protected pages — renders AppSidebar + AppHeader |
-| `AppSidebar.jsx` | Left sidebar nav with links to Dashboard, Chat, Health Analysis, Reports, Medicines, Hospitals, Chat History, Health Profile, Settings, Logout |
-| `AppHeader.jsx` | Top bar with notification bell and user dropdown (profile, settings, logout) |
-| `Navbar.jsx` | Public pages top bar with links and auth buttons |
-| `Footer.jsx` | Site-wide footer |
-
-### Landing Page Sections
-| File | What it does |
-|---|---|
-| `Hero.jsx` | Full-screen hero with animated headline and CTA buttons |
-| `Features.jsx` | Grid of key feature highlights |
-| `HowItWorks.jsx` | Step-by-step explainer section |
-| `DashboardPreview.jsx` | Animated screenshot/preview of the dashboard |
-| `Statistics.jsx` | Animated counters for key metrics |
-| `Testimonials.jsx` | User testimonial cards |
-| `CallToAction.jsx` | CTA section with "Get Started" modal form that calls `POST /api/contact/` |
-
-### Utility Components
-| File | What it does |
-|---|---|
-| `LeafletMap.jsx` | Reusable Leaflet map — markers, user location, route polyline, hospital selection |
-| `Logo.jsx` | SVG logo component |
-| `Scene3D.jsx` | Three.js 3D scene used in the hero |
-
-### Dashboard Widgets (`components/dashboard/`)
-| File | What it does |
-|---|---|
-| `AIAvatar.jsx` / `EnhancedAIAvatar.jsx` | Animated AI assistant avatar |
-| `AIInsights.jsx` | AI-generated health insight card |
-| `AnimatedBackground.jsx` | Decorative animated background for the dashboard |
-| `AchievementBadge.jsx` / `BadgesWidget.jsx` | Gamification badges display |
-| `FloatingHealthWidget.jsx` | Floating mini health metrics card |
-| `HealthScoreCircle.jsx` / `HealthScoreWidget.jsx` | Circular health score visualization |
-| `MedicineTracker.jsx` | Medicine checklist widget |
-| `SleepTracker.jsx` | Sleep hours input and quality indicator |
-| `StepsTracker.jsx` | Step count progress bar |
-| `WaterTracker.jsx` | Water intake tracker with +/- controls |
-| `StreakWidget.jsx` | Daily streak counter |
-| `TimelineItem.jsx` | Single item in the daily timeline |
-
----
-
-## Context Providers
-
-| File | What it does |
-|---|---|
-| `AuthContext.jsx` | Global auth state — `user`, `isLoggedIn`, `loading`, `login`, `register`, `logout`, `refreshUser`. Reads token from `localStorage` on mount and calls `GET /api/auth/me/`. |
-| `LanguageContext.jsx` | Wraps the Google Translate widget. Exposes `language` and `changeLanguage()`. Persists selection to `localStorage` and programmatically switches the hidden GT combo-box. |
-
----
-
-## Custom Hooks
-
-| File | What it does |
-|---|---|
-| `useHealthData.js` | localStorage-backed daily health tracking — water, steps, sleep, medicines, streak, badges, health score calculation. Auto-resets each new day. |
-| `useNearbyHospitals.js` | Queries the Overpass API for hospitals within a given radius of the user's coordinates. Returns `{ hospitals, loading, error, refetch }`. |
-| `useOSRMRoute.js` | Fetches a driving route from OSRM between two lat/lng points. Returns `{ coords, steps, distance, duration }`. |
-| `useAccurateLocation.js` | High-accuracy GPS hook — polls `navigator.geolocation` with progressive refinement. Returns `{ location, accuracy, status, errorMsg, locate }`. |
-
----
-
-## API Service (`src/services/api.js`)
-
-All frontend HTTP calls go through this single file targeting `http://localhost:8000/api`.
-
-| Export | Endpoints covered |
-|---|---|
-| `auth` | register, login, logout, me, Google OAuth, forgot/verify/reset password, request/confirm email change, change password |
-| `profile` | GET and PATCH `/profile/` |
-| `chat` | list (by session), sessions list, send, remove message, remove session |
-| `healthScore` | list, latest, add |
-| `medicines` | list, add, update, remove |
-| `reports` | list, upload, remove, analyze (by ID), analyzeText |
-| `hospitalSearches` | list, save, remove |
-| `contact` | submit contact/CTA form |
-| `ai` | chat, analyzeSymptoms, analyzeReport, getAccuracy |
-
----
-
-## Backend (Django)
-
-### `api/models.py`
-Defines: `UserProfile`, `HealthScore`, `MedicineReminder`, `MedicalReport`, `HospitalSearch`, `ChatMessage`, `ContactInquiry`, `PasswordResetCode`
-
-### `api/views.py`
-All API logic including:
-- Auth views (register, login, logout, me, Google OAuth, password reset, email change)
-- `UserProfileView` — GET/PATCH profile
-- ViewSets for Chat, HealthScore, MedicineReminder, MedicalReport, HospitalSearch
-- AI endpoints — `ai_chat`, `ai_analyze_symptoms`, `ai_analyze_report`, `ai_model_accuracy`
-- `chat_sessions` — returns distinct sessions with title and last message timestamp
-- `ContactInquiryCreateView`
-
-### `api/ai_engine.py`
-Core AI engine. Loads CSV datasets on startup and provides:
-- Symptom → disease matching using TF-IDF-style keyword scoring
-- Treatment lookup from `diseases_treatments.csv`
-- Medical report text parsing (extracts lab values, compares to normal ranges, flags abnormals)
-- Response formatting for the chat endpoint
-- Model accuracy metrics (cached 1 hour)
-
-### `api/ml_trainer.py`
-Utilities for training and evaluating the symptom-matching ML model. Reads `symptoms_diseases.csv` and `medicine_details.csv`, builds feature matrices, and exports accuracy metrics.
-
-### `api/ml_inference.py`
-Thin wrapper around the trained model for running inference from `ai_engine.py`.
-
-### `api/scheduler.py`
-APScheduler-based background job that checks `MedicineReminder` records and sends SMS/email reminders at the scheduled time.
-
-### `api/email_backends.py`
-Custom Django email backend for Gmail SMTP with fallback logging.
-
-### `api/datasets/`
-| File | Used for |
-|---|---|
-| `symptoms_diseases.csv` | Symptom → disease mapping for AI analysis |
-| `diseases_treatments.csv` | Disease → treatment, specialist, home remedies |
-| `medicine_details.csv` | Medicine info for chat and reminders |
-| `az_medicines.csv` | A-Z medicine reference data |
-| `report_analysis_keywords.csv` | Lab parameter names, normal ranges, units for report parsing |
-
----
-
-## Setup
+### Frontend
+- React.js 18
+- Vite
+- JavaScript
+- Tailwind CSS
+- Axios
+- React Router
+- Framer Motion
+- Leaflet
+- Lucide React
 
 ### Backend
+- Python
+- Django 5
+- Django REST Framework
+- JWT Authentication
+- SQLite
+- APScheduler
+
+### AI & Machine Learning
+- Python
+- Scikit-learn
+- Healthcare Datasets
+- Google Gemini AI
+
+### External APIs & Services
+
+| API / Service | Purpose |
+|---|---|
+| Google Gemini API | AI chatbot and AI-assisted responses |
+| Overpass API | Nearby hospital data |
+| OpenStreetMap | Map data |
+| Leaflet | Interactive maps |
+| TextBee API | SMS notifications |
+| SMTP | Email notifications |
+| Browser Geolocation | Current user location |
+
+---
+
+## 📂 Project Structure
+
+```text
+MedSense/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Chat.jsx
+│   │   │   ├── Medicines.jsx
+│   │   │   ├── HospitalMap.jsx
+│   │   │   ├── Auth.jsx
+│   │   │   └── About.jsx
+│   │   │
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   └── hooks/
+│   │
+│   └── package.json
+│
+├── backend/
+│   ├── api/
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   ├── ai_engine.py
+│   │   ├── scheduler.py
+│   │   └── datasets/
+│   │
+│   ├── medsense_backend/
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   │
+│   ├── manage.py
+│   └── requirements.txt
+│
+└── README.md
+```
+
+*The folder names above are illustrative; adjust them to match your actual repository.*
+
+---
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run MedSense locally.
+
+### Prerequisites
+
+- Python 3.10 or above
+- Node.js and npm
+- Git
+- Google Gemini API key
+
+### 1. Clone the Repository
+
 ```bash
-# Install Python dependencies
+git clone https://github.com/Swaliha1410/Medsense_AI.git
+
+cd Medsense_AI
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-# Run migrations
+Run database migrations:
+
+```bash
 python manage.py migrate
+```
 
-# Start the Django dev server
+Start the Django server:
+
+```bash
 python manage.py runserver
 ```
 
-### Frontend
+Backend runs at:
+
+`http://localhost:8000/`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
-# Install Node dependencies
+cd frontend
+
 npm install
 
-# Start Vite dev server
 npm run dev
 ```
 
-### Environment Variables
-Create a `.env` file in the project root:
-```
-VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
-```
+Frontend runs at:
 
-In `medsense_backend/settings.py` set your `SECRET_KEY`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, and any SMS gateway credentials.
+`http://localhost:5173/`
 
 ---
 
-## Key Features
+## 🔑 Environment Variables
 
-- **AI Chat** — Conversational health assistant with session history, voice input, file upload, and multi-language support via Google Translate
-- **Symptom Analysis** — Structured form → AI returns possible conditions, treatments, warning signs, and next steps
-- **Medical Reports** — Upload PDF or image reports; AI extracts lab values, flags abnormals, and gives plain-English interpretation
-- **Medicine Reminders** — Track medications with frequency, time, and dosage; mark taken/missed; SMS/email reminders via scheduler
-- **Hospital Finder** — Real-time hospital search using OpenStreetMap Overpass API, interactive Leaflet map, OSRM driving routes, turn-by-turn navigation
-- **Health Profile** — Stores blood group, allergies, emergency contacts, height, weight
-- **Dashboard** — Unified overview with health score, recent activity, AI model accuracy metrics
-- **Auth** — Token-based login, Google OAuth, forgot password via email OTP, email/password change in settings
+Create a `.env` file in the backend directory.
+
+```env
+SECRET_KEY=your_django_secret_key
+DEBUG=True
+
+GEMINI_API_KEY=your_gemini_api_key
+
+TEXTBEE_API_KEY=your_textbee_api_key
+TEXTBEE_DEVICE_ID=your_device_id
+
+EMAIL_HOST_USER=your_email@gmail.com
+EMAIL_HOST_PASSWORD=your_email_app_password
+
+DATABASE_URL=sqlite:///db.sqlite3
+```
+
+**Important:**
+- Never upload your actual API keys or passwords to GitHub.
+- Add `.env` and `venv/` to `.gitignore`.
+- Keep `DEBUG=False` in production.
+
+---
+
+## 🔮 Future Scope
+
+We plan to improve MedSense with more advanced healthcare technologies:
+
+1. **IoT Smart Pill Box:** Automatically track medicine usage.
+2. **Smart Water Bottle:** Monitor daily water consumption.
+3. **Smart Watch Integration:** Collect activity, sleep, and heart-rate data.
+4. **Real-Time Health Monitoring:** Monitor health indicators through connected devices.
+5. **Voice Assistant:** Allow users to interact with MedSense through voice.
+6. **Advanced AI Recommendations:** Provide more personalized wellness insights.
+
+---
+
+## 👥 Our Team
+
+| Name | Role |
+|---|---|
+| Swaliha Shaikh | Project Lead & Full Stack Developer |
+| Sahil Katariya | AI/ML Developer |
+| Zaid Ghanchi | Django Developer |
+
+---
+
+## 🎯 Project Objective
+
+Our objective is to make healthcare easier and more accessible by combining Artificial Intelligence, Machine Learning, and modern web technologies into one platform.
+
+**MedSense – Your Health, Our Intelligence.** 💙
+
+---
+
+## 📜 License
+
+This project is developed for educational purposes.
+
+---
+
+## 🔗 Project Links
+
+- **GitHub Repository:** https://github.com/Swaliha1410/Medsense_AI
+
+---
+
+<p align="center">
+  Made with ❤️ by Team MedSense
+</p>
